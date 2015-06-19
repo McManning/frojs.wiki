@@ -1,4 +1,3 @@
-# World Schema
 This is JSON-Schema defining the JSON data expected when loading in a new world. This allows flexibility in defining what the world looks like (entities), whether the world is connected to an online server, and what the player themselves is defined as (name, avatar, etc).
 
 This schema is subject to change, as it still needs to be simplified/standardized further.
