@@ -8,6 +8,46 @@ Network messages from the client to a frojs-compliant server.
 $schema: "http://json-schema.org/draft-04/schema#"
 title: Network messages from the client to a frojs-compliant server.
 definitions:
+  Auth:
+    description: |
+      Authenticate with the server and send our initial 
+      entity information.
+    properties:
+      id:
+        enum:
+          - auth
+        required: true
+      token:
+        type: string
+        description: |
+          Secret token between a map/entity provider service 
+          and the server to verify client identity.
+        required: true
+      user:
+        type: string
+        description: Unique username for the client
+        deprecated: true
+      nick:
+        type: string
+        description: Displayed nickname for the client
+        required: true
+      world:
+        type: string
+        description: |
+          Specific world ID the client wishes to access, for  
+          server instances that can manage multiple worlds.
+      avatar:
+        type: string
+        description: URL to the JSON Avatar metadata for the entity
+      x:
+        type: integer
+        description: X position (in pixels) of the spawned entity
+      y:
+        type: integer
+        description: Y position (in pixels) of the spawned entity
+      z:
+        type: integer
+        description: Z-order of the spawned entity
   Nick:
     description: |
       Command to request a nickname change. There is not a 
