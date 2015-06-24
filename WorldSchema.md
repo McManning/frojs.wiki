@@ -4,7 +4,7 @@ This schema is subject to change, as it still needs to be simplified/standardize
 
 ```yaml
 $schema: "http://json-schema.org/draft-04/schema#"
-title: World Data
+id: '/frojs/world#'
 description: |
   frojs world data schema, defining the structure of the JSON data 
   that constructs a frojs world, complete with entities, network 
@@ -84,88 +84,6 @@ properties:
         -
           $ref: "#/definitions/Entity.Sound"
 definitions:
-  Avatar:
-    type: object
-    properties:
-      id:
-        type: string
-        required: true
-        # TODO: What was ID for again? MyAvy support?
-        required: true
-      width:
-        type: integer
-        description: Frame width
-        minimum: 0
-        maximum: 128
-        # TODO: Redefine these dimension limits
-        required: true
-      height:
-        type: integer
-        description: Frame height 
-        minimum: 0
-        maximum: 128
-        # TODO: Redefine these dimension limits
-        required: true
-      url:
-        type: string
-        description: URL to the PNG image source
-        required: true
-      keyframes:
-        type: object
-        description: |
-          Keyframe data (frame indices, timing, and properties).
-          Numerics in property names correspond to the number 
-          locations on a standard keypad. (e.g. 2 is south, 8 is north, etc).
-          Stop keyframe animations are played when the entity is idle, move
-          keyframe animations are played when the entity is walking/running
-          or there are no stop keyframes defined, and act keyframes are played
-          when the entity performs a generic directional action.
-        required: true
-        properties:
-          move_2:
-            $ref: '#/definitions/Avatar.Frameset'
-          move_8:
-            $ref: '#/definitions/Avatar.Frameset'
-          move_4:
-            $ref: '#/definitions/Avatar.Frameset'
-          move_6:
-            $ref: '#/definitions/Avatar.Frameset'
-          stop_2:
-            $ref: '#/definitions/Avatar.Frameset'
-          stop_8:
-            $ref: '#/definitions/Avatar.Frameset'
-          stop_4:
-            $ref: '#/definitions/Avatar.Frameset'
-          stop_6:
-            $ref: '#/definitions/Avatar.Frameset'
-          act_2:
-            $ref: '#/definitions/Avatar.Frameset'
-          act_8:
-            $ref: '#/definitions/Avatar.Frameset'
-          act_4:
-            $ref: '#/definitions/Avatar.Frameset'
-          act_6:
-            $ref: '#/definitions/Avatar.Frameset'
-  Avatar.Frameset:
-    type: object
-    description: |
-      A single animation frameset with source and display
-      time information for each frame, as well as any additional
-      properties (such as animation looping)
-    properties:
-      loop:
-        type: boolean
-        description: |
-          Whether this particular avatar frameset loops 
-          once it completes the animation cycle
-        required: true
-      frames:
-        type: array
-        description: |
-          Index and display time (in milliseconds) 
-          for each frame of the avatar.
-        items:
-          type: integer
   Entity.Actor:
     type: object
     description: |
@@ -184,7 +102,7 @@ definitions:
         type: string
         description: Displayed name of the actor
       avatar:
-        $ref: "#/definitions/Avatar"
+        $ref: "/frojs/avatar/#"
       action:
         type: integer
         required: true
