@@ -2,7 +2,7 @@ This is a JSON-Schema file describing the structure of network messages transmit
 
 Network messages are simple JSON, transmitted over WebSockets. While we are not currently using [socket.io](http://socket.io/), it is expected to be ported to socket.io soon to avoid portability issues of directly talking to WebSockets. 
 
-### [Server Messages](#server)
+### Server Messages
 Network messages from a frojs-compliant server to the client.
 ```yaml
 $schema: "http://json-schema.org/draft-04/schema#"
@@ -112,7 +112,7 @@ definitions:
       - metadata
 ```
 
-### [Client Messages](#client)
+### Client Messages
 Network messages from the client to a frojs-compliant server.
 ```yaml
 $schema: "http://json-schema.org/draft-04/schema#"
